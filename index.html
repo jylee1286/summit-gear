@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Summit Gear — Premium Outdoor Equipment</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-container">
+            <div class="nav-left">
+                <a href="/" class="logo">SUMMIT GEAR</a>
+                <div class="nav-links">
+                    <a href="#" class="nav-link active">Shop</a>
+                    <a href="#" class="nav-link">Collections</a>
+                    <a href="#" class="nav-link">About</a>
+                </div>
+            </div>
+            <div class="nav-right">
+                <button class="icon-button" aria-label="Search">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.5"/>
+                        <path d="M13 13L17 17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                    </svg>
+                </button>
+                <button class="icon-button" aria-label="Account">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <circle cx="10" cy="7" r="3.5" stroke="currentColor" stroke-width="1.5"/>
+                        <path d="M4 17C4 14.2386 6.68629 12 10 12C13.3137 12 16 14.2386 16 17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                    </svg>
+                </button>
+                <button class="icon-button cart-toggle" aria-label="Cart">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M3 3H4.5L6.5 14H15.5L17.5 6H6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <circle cx="7" cy="17" r="1" fill="currentColor"/>
+                        <circle cx="15" cy="17" r="1" fill="currentColor"/>
+                    </svg>
+                    <span class="cart-count">0</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Banner -->
+    <section class="hero">
+        <div class="hero-content">
+            <span class="hero-badge">New Collection</span>
+            <h1 class="hero-title">Built for<br>The Wild</h1>
+            <p class="hero-subtitle">Premium gear engineered for your next adventure</p>
+            <button class="btn btn-primary">Explore Collection</button>
+        </div>
+        <div class="hero-image"></div>
+    </section>
+
+    <!-- Category Pills -->
+    <div class="category-pills">
+        <button class="pill active" data-category="all">All Products</button>
+        <button class="pill" data-category="tents">Tents & Shelters</button>
+        <button class="pill" data-category="backpacks">Backpacks</button>
+        <button class="pill" data-category="sleeping">Sleeping Gear</button>
+        <button class="pill" data-category="apparel">Apparel</button>
+    </div>
+
+    <!-- Products Grid -->
+    <section class="products">
+        <div class="container">
+            <div class="products-grid" id="productsGrid">
+                <!-- Products will be dynamically inserted here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Quick View Modal -->
+    <div class="modal" id="productModal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <button class="modal-close">&times;</button>
+            <div class="modal-body">
+                <div class="modal-image">
+                    <img id="modalImage" src="" alt="">
+                </div>
+                <div class="modal-details">
+                    <h2 id="modalTitle"></h2>
+                    <div class="modal-rating">
+                        <div class="stars">★★★★★</div>
+                        <span class="review-count">124 reviews</span>
+                    </div>
+                    <div class="modal-price" id="modalPrice"></div>
+                    <p class="modal-description" id="modalDescription"></p>
+                    
+                    <div class="modal-options">
+                        <div class="option-group">
+                            <label>Size</label>
+                            <div class="size-options">
+                                <button class="size-btn active">S</button>
+                                <button class="size-btn">M</button>
+                                <button class="size-btn">L</button>
+                                <button class="size-btn">XL</button>
+                            </div>
+                        </div>
+                        
+                        <div class="option-group">
+                            <label>Color</label>
+                            <div class="color-options">
+                                <button class="color-btn active" style="background: #1A3A52"></button>
+                                <button class="color-btn" style="background: #2E4A3C"></button>
+                                <button class="color-btn" style="background: #8B4513"></button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="modal-actions">
+                        <button class="btn btn-primary btn-full" id="addToCartBtn">Add to Cart</button>
+                        <button class="btn btn-secondary btn-full">Add to Wishlist</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h2>Your Cart</h2>
+            <button class="cart-close">&times;</button>
+        </div>
+        
+        <div class="cart-items" id="cartItems">
+            <div class="cart-empty">
+                <svg width="80" height="80" viewBox="0 0 80 80" fill="none">
+                    <circle cx="40" cy="40" r="38" stroke="#E0E0E0" stroke-width="2"/>
+                    <path d="M25 30H28L33 55H50L55 35H35" stroke="#E0E0E0" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                <p>Your cart is empty</p>
+            </div>
+        </div>
+        
+        <div class="cart-footer">
+            <div class="cart-subtotal">
+                <span>Subtotal</span>
+                <span class="cart-total">$0.00</span>
+            </div>
+            <button class="btn btn-primary btn-full" disabled>Checkout</button>
+            <p class="cart-shipping">Free shipping on orders over $150</p>
+        </div>
+    </div>
+
+    <!-- Cart Overlay -->
+    <div class="cart-overlay" id="cartOverlay"></div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <div class="footer-logo">SUMMIT GEAR</div>
+                    <p>Premium outdoor equipment for adventurers who demand the best.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Instagram">IG</a>
+                        <a href="#" aria-label="Twitter">TW</a>
+                        <a href="#" aria-label="Facebook">FB</a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Shop</h4>
+                    <a href="#">Tents & Shelters</a>
+                    <a href="#">Backpacks</a>
+                    <a href="#">Sleeping Gear</a>
+                    <a href="#">Apparel</a>
+                    <a href="#">Accessories</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Support</h4>
+                    <a href="#">FAQs</a>
+                    <a href="#">Shipping</a>
+                    <a href="#">Returns</a>
+                    <a href="#">Warranty</a>
+                    <a href="#">Contact</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Company</h4>
+                    <a href="#">About Us</a>
+                    <a href="#">Sustainability</a>
+                    <a href="#">Careers</a>
+                    <a href="#">Press</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Summit Gear. All rights reserved.</p>
+                <div class="footer-legal">
+                    <a href="#">Privacy</a>
+                    <a href="#">Terms</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
